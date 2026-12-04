@@ -8,17 +8,24 @@ import br.com.fincore.customer.domain.model.Cpf;
 import br.com.fincore.customer.domain.model.Customer;
 import br.com.fincore.customer.domain.model.CustomerId;
 
+import java.nio.charset.StandardCharsets;
+
 public class CreateCustomerUseCase {
 
     private final CustomerRepositoryPort repositoryPort;
+    private final String cpfPepper;
 
-    public CreateCustomerUseCase(CustomerRepositoryPort repositoryPort) {
+    public CreateCustomerUseCase(CustomerRepositoryPort repositoryPort, String cpfPepper) {
+        if (cpfPepper == null || cpfPepper.getBytes(StandardCharsets.UTF_8).length < 32) {
+            throw new IllegalArgumentException("CUSTOMER_CPF_PEPPER must contain at least 32 bytes");
+        }
         this.repositoryPort = repositoryPort;
+        this.cpfPepper = cpfPepper;
     }
 
     public CustomerResult execute(CreateCustomerCommand command) {
         Cpf cpf = new Cpf(command.rawCpf());
-        String cpfHash = cpf.getHash();
+        String cpfHash = cpf.getHash(cpfPepper);
         String cpfLast4 = cpf.getLast4Digits();
 
         if (repositoryPort.existsByCpfHash(cpfHash)) {

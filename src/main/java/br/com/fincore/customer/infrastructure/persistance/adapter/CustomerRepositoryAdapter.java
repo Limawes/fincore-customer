@@ -1,13 +1,16 @@
 package br.com.fincore.customer.infrastructure.persistance.adapter;
 
 import br.com.fincore.customer.domain.port.CustomerRepositoryPort;
+import br.com.fincore.customer.domain.exception.DuplicateCustomerException;
 import br.com.fincore.customer.domain.model.Customer;
 import br.com.fincore.customer.domain.model.CustomerId;
 import br.com.fincore.customer.infrastructure.persistance.entity.CustomerJpaEntity;
 import br.com.fincore.customer.infrastructure.persistance.mapper.CustomerPersistenceMapper;
 import br.com.fincore.customer.infrastructure.persistance.repository.SpringDataCustomerRepository;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Component;
 
+import java.sql.SQLException;
 import java.util.Optional;
 
 @Component
@@ -21,9 +24,21 @@ public class CustomerRepositoryAdapter implements CustomerRepositoryPort {
 
     @Override
     public Customer save(Customer customer) {
-        CustomerJpaEntity entity = CustomerPersistenceMapper.toEntity(customer);
-        CustomerJpaEntity saved = repository.save(entity);
-        return CustomerPersistenceMapper.toDomain(saved);
+        try {
+            CustomerJpaEntity entity = repository.findById(customer.getId().value())
+                    .map(existing -> CustomerPersistenceMapper.updateEntity(customer, existing))
+                    .orElseGet(() -> CustomerPersistenceMapper.toEntity(customer));
+            CustomerJpaEntity saved = repository.save(entity);
+            return CustomerPersistenceMapper.toDomain(saved);
+        } catch (DataIntegrityViolationException exception) {
+            if (exception.getMostSpecificCause() instanceof SQLException sqlException
+                    && "23505".equals(sqlException.getSQLState())) {
+                throw new DuplicateCustomerException(
+                        "Customer with given CPF or email already exists"
+                );
+            }
+            throw exception;
+        }
     }
 
     @Override
@@ -40,5 +55,10 @@ public class CustomerRepositoryAdapter implements CustomerRepositoryPort {
     @Override
     public boolean existsByEmail(String email) {
         return repository.existsByEmail(email);
+    }
+
+    @Override
+    public boolean existsByEmailAndIdNot(String email, CustomerId customerId) {
+        return repository.existsByEmailAndIdNot(email, customerId.value());
     }
 }

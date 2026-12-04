@@ -8,7 +8,7 @@ public class Customer {
     private final CustomerId id;
     private final String cpfHash;
     private final String cpfLast4;
-    private final String fullName;
+    private String fullName;
     private String email;
     private CustomerStatus status;
     private Instant createdAt;
@@ -72,6 +72,12 @@ public class Customer {
 
     public void changeEmail(String newEmail) {
         this.email = Objects.requireNonNull(newEmail, "New email cannot be null");
+        this.updatedAt = Instant.now();
+    }
+
+    public void updateProfile(String newFullName, String newEmail) {
+        this.fullName = Objects.requireNonNull(newFullName, "Full name cannot be null");
+        this.email = Objects.requireNonNull(newEmail, "Email cannot be null");
         this.updatedAt = Instant.now();
     }
 }

@@ -8,4 +8,5 @@ import java.util.UUID;
 public interface SpringDataCustomerRepository extends JpaRepository<CustomerJpaEntity, UUID> {
     boolean existsByCpfHash(String hash);
     boolean existsByEmail(String email);
+    boolean existsByEmailAndIdNot(String email, UUID id);
 }
