@@ -1,6 +1,7 @@
 package br.com.fincore.customer.infrastructure.persistance.entity;
 
 import jakarta.persistence.*;
+import br.com.fincore.customer.domain.model.CpfHashScheme;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -15,13 +16,17 @@ public class CustomerJpaEntity {
     @Column(name = "cpf_hash", nullable = false, unique = true, length = 128)
     private String cpfHash;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "cpf_hash_scheme", nullable = false, length = 20)
+    private CpfHashScheme cpfHashScheme;
+
     @Column(name = "cpf_last4", length = 4)
     private String cpfLast4;
 
     @Column(name = "full_name", nullable = false, length = 160)
     private String fullName;
 
-    @Column(name = "email", nullable = false, unique = true, length = 254)
+    @Column(name = "email", nullable = false, length = 254)
     private String email;
 
     @Column(name = "status", nullable = false, length = 30)
@@ -40,10 +45,12 @@ public class CustomerJpaEntity {
     public CustomerJpaEntity(){
     }
 
-    public CustomerJpaEntity(UUID id, String cpfHash, String cpfLast4, String fullName, String email,
+    public CustomerJpaEntity(UUID id, String cpfHash, CpfHashScheme cpfHashScheme,
+                             String cpfLast4, String fullName, String email,
                              String status, Instant createdAt, Instant updatedAt, Long version) {
         this.id = id;
         this.cpfHash = cpfHash;
+        this.cpfHashScheme = cpfHashScheme;
         this.cpfLast4 = cpfLast4;
         this.fullName = fullName;
         this.email = email;
@@ -67,6 +74,14 @@ public class CustomerJpaEntity {
 
     public void setCpfHash(String cpfHash) {
         this.cpfHash = cpfHash;
+    }
+
+    public CpfHashScheme getCpfHashScheme() {
+        return cpfHashScheme;
+    }
+
+    public void setCpfHashScheme(CpfHashScheme cpfHashScheme) {
+        this.cpfHashScheme = cpfHashScheme;
     }
 
     public String getCpfLast4() {

@@ -11,6 +11,7 @@ public class CustomerPersistenceMapper {
         return new CustomerJpaEntity(
                 customer.getId().value(),
                 customer.getCpfHash(),
+                customer.getCpfHashScheme(),
                 customer.getCpfLast4(),
                 customer.getFullName(),
                 customer.getEmail(),
@@ -24,8 +25,9 @@ public class CustomerPersistenceMapper {
 
     public static Customer toDomain(CustomerJpaEntity entity) {
         return new Customer(
-                CustomerId.newId(),
+                new CustomerId(entity.getId()),
                 entity.getCpfHash(),
+                entity.getCpfHashScheme(),
                 entity.getCpfLast4(),
                 entity.getFullName(),
                 entity.getEmail(),

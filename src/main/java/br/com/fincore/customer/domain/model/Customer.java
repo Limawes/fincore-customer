@@ -7,18 +7,21 @@ public class Customer {
 
     private final CustomerId id;
     private final String cpfHash;
+    private final CpfHashScheme cpfHashScheme;
     private final String cpfLast4;
-    private final String fullName;
+    private String fullName;
     private String email;
     private CustomerStatus status;
     private Instant createdAt;
     private Instant updatedAt;
 
-    public Customer(CustomerId id, String cpfHash, String cpfLast4, String fullName,
-                    String email, CustomerStatus status, Instant createdAt,
+    public Customer(CustomerId id, String cpfHash, CpfHashScheme cpfHashScheme,
+                    String cpfLast4, String fullName, String email,
+                    CustomerStatus status, Instant createdAt,
                     Instant updatedAt) {
         this.id = id;
         this.cpfHash = cpfHash;
+        this.cpfHashScheme = cpfHashScheme;
         this.cpfLast4 = cpfLast4;
         this.fullName = fullName;
         this.email = email;
@@ -30,7 +33,8 @@ public class Customer {
     public static Customer create(CustomerId id, String cpfHash, String cpfLast4,
                                   String fullName, String email){
         Instant now = Instant.now();
-        return new Customer(id, cpfHash, cpfLast4, fullName, email, CustomerStatus.ACTIVE, now, now);
+        return new Customer(id, cpfHash, CpfHashScheme.HMAC_SHA256, cpfLast4,
+                fullName, email, CustomerStatus.ACTIVE, now, now);
     }
 
     public CustomerId getId() {
@@ -39,6 +43,10 @@ public class Customer {
 
     public String getCpfHash() {
         return cpfHash;
+    }
+
+    public CpfHashScheme getCpfHashScheme() {
+        return cpfHashScheme;
     }
 
     public String getCpfLast4() {
@@ -66,12 +74,24 @@ public class Customer {
     }
 
     public void block() {
-        this.status = CustomerStatus.BLOCKED;
-        this.updatedAt = Instant.now();
+        changeStatus(CustomerStatus.BLOCKED);
     }
 
     public void changeEmail(String newEmail) {
-        this.email = Objects.requireNonNull(newEmail, "New email cannot be null");
+        changeProfile(fullName, newEmail);
+    }
+
+    public void changeProfile(String newFullName, String newEmail) {
+        this.fullName = Objects.requireNonNull(newFullName, "Full name cannot be null");
+        this.email = Objects.requireNonNull(newEmail, "Email cannot be null");
         this.updatedAt = Instant.now();
+    }
+
+    public void changeStatus(CustomerStatus newStatus) {
+        CustomerStatus status = Objects.requireNonNull(newStatus, "Status cannot be null");
+        if (this.status != status) {
+            this.status = status;
+            this.updatedAt = Instant.now();
+        }
     }
 }
