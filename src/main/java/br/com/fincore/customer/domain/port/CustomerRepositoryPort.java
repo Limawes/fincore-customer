@@ -12,4 +12,5 @@ public interface CustomerRepositoryPort {
     boolean existsByCpfHash(String cpfHash);
     boolean existsByCpfHashAndCpfHashScheme(String cpfHash, CpfHashScheme cpfHashScheme);
     boolean existsByEmail(String email);
+    boolean existsByEmailAndIdNot(String email, CustomerId customerId);
 }

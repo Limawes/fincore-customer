@@ -11,6 +11,10 @@ A arquitetura é construída de forma incremental, começando com os fundamentos
 > **Status:** Em evolução.
 > Algumas funcionalidades descritas neste README representam a arquitetura-alvo do projeto e são implementadas progressivamente conforme o roadmap.
 
+## Configuração da API Customer
+
+A aplicação requer `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` e `CUSTOMER_CPF_PEPPER` no ambiente. O pepper deve ser um segredo estável com pelo menos 32 bytes, fornecido por um gerenciador de segredos ou variável de ambiente; não o versione nem o altere sem planejar a rotação.
+
 ---
 
 ## Objetivo

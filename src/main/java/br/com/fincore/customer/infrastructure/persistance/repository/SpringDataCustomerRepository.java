@@ -10,4 +10,5 @@ public interface SpringDataCustomerRepository extends JpaRepository<CustomerJpaE
     boolean existsByCpfHash(String hash);
     boolean existsByCpfHashAndCpfHashScheme(String hash, CpfHashScheme cpfHashScheme);
     boolean existsByEmail(String email);
+    boolean existsByEmailAndIdNot(String email, UUID id);
 }

@@ -58,7 +58,7 @@ class CustomerApiIntegrationTest {
         registry.add("DB_URL", POSTGRES::getJdbcUrl);
         registry.add("DB_USERNAME", POSTGRES::getUsername);
         registry.add("DB_PASSWORD", POSTGRES::getPassword);
-        registry.add("customer.cpf.pepper", () -> CPF_PEPPER);
+        registry.add("CUSTOMER_CPF_PEPPER", () -> CPF_PEPPER);
     }
 
     @LocalServerPort

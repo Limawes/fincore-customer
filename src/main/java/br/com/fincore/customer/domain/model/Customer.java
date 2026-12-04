@@ -78,10 +78,10 @@ public class Customer {
     }
 
     public void changeEmail(String newEmail) {
-        changeProfile(fullName, newEmail);
+        updateProfile(fullName, newEmail);
     }
 
-    public void changeProfile(String newFullName, String newEmail) {
+    public void updateProfile(String newFullName, String newEmail) {
         this.fullName = Objects.requireNonNull(newFullName, "Full name cannot be null");
         this.email = Objects.requireNonNull(newEmail, "Email cannot be null");
         this.updatedAt = Instant.now();

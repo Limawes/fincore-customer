@@ -3,7 +3,7 @@ package br.com.fincore.customer.domain.model;
 import br.com.fincore.customer.domain.exception.InvalidCpfException;
 
 import java.nio.charset.StandardCharsets;
-import java.security.InvalidKeyException;
+import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
@@ -33,14 +33,14 @@ public class Cpf {
 
     public String getHash(String pepper) {
         if (pepper == null || pepper.isBlank()) {
-            throw new IllegalArgumentException("CPF pepper must be configured");
+            throw new IllegalArgumentException("CPF pepper must not be blank");
         }
         try {
             Mac mac = Mac.getInstance("HmacSHA256");
             mac.init(new SecretKeySpec(pepper.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
             return HexFormat.of().formatHex(mac.doFinal(value.getBytes(StandardCharsets.UTF_8)));
-        } catch (NoSuchAlgorithmException | InvalidKeyException e) {
-            throw new IllegalStateException("HMAC-SHA-256 is not available", e);
+        } catch (GeneralSecurityException e) {
+            throw new IllegalStateException("HMAC-SHA-256 algorithm not available", e);
         }
     }
 
@@ -55,9 +55,9 @@ public class Cpf {
 
     private boolean isValid(String cpf){
         if (cpf == null) return false;
-        if (!cpf.matches("[0-9.\\-\\s]+")) return false;
+        if (!cpf.matches("[0-9./\\-\\s]+")) return false;
         cpf = normalize(cpf);
-        if (cpf.length() != 11 || cpf.matches("(\\d)\\1{10}")) {
+        if (!cpf.matches("[0-9]{11}") || cpf.matches("(\\d)\\1{10}")) {
             return false;
         }
 
@@ -88,6 +88,6 @@ public class Cpf {
     }
 
     private String normalize(String cpf) {
-        return cpf.replaceAll("\\D", "");
+        return cpf.replaceAll("[.\\-/\\s]", "");
     }
 }

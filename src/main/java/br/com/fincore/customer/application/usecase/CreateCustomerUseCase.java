@@ -9,6 +9,7 @@ import br.com.fincore.customer.domain.model.CpfHashScheme;
 import br.com.fincore.customer.domain.model.Customer;
 import br.com.fincore.customer.domain.model.CustomerId;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 public class CreateCustomerUseCase {
@@ -17,10 +18,10 @@ public class CreateCustomerUseCase {
     private final String cpfPepper;
 
     public CreateCustomerUseCase(CustomerRepositoryPort repositoryPort, String cpfPepper) {
-        this.repositoryPort = repositoryPort;
-        if (cpfPepper == null || cpfPepper.isBlank()) {
-            throw new IllegalArgumentException("customer.cpf.pepper must be configured");
+        if (cpfPepper == null || cpfPepper.getBytes(StandardCharsets.UTF_8).length < 32) {
+            throw new IllegalArgumentException("CUSTOMER_CPF_PEPPER must contain at least 32 bytes");
         }
+        this.repositoryPort = repositoryPort;
         this.cpfPepper = cpfPepper;
     }
 

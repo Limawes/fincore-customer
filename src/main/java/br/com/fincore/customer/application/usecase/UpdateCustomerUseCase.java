@@ -19,14 +19,18 @@ public class UpdateCustomerUseCase {
         this.repositoryPort = repositoryPort;
     }
 
+    public CustomerResult execute(CustomerId id, UpdateCustomerCommand command) {
+        return updateProfile(id, command);
+    }
+
     public CustomerResult updateProfile(CustomerId id, UpdateCustomerCommand command) {
         Customer customer = findCustomer(id);
         String email = normalizeEmail(command.email());
-        if (!email.equals(customer.getEmail()) && repositoryPort.existsByEmail(email)) {
+        if (repositoryPort.existsByEmailAndIdNot(email, id)) {
             throw new DuplicateCustomerException("Customer with given Email already exists");
         }
 
-        customer.changeProfile(command.fullName().trim(), email);
+        customer.updateProfile(command.fullName().trim(), email);
         return CustomerResult.fromDomain(repositoryPort.save(customer));
     }
 

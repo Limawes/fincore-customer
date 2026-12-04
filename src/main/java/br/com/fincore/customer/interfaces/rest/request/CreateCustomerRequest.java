@@ -12,7 +12,7 @@ public record CreateCustomerRequest(
         @Size(max = 14, message = "CPF must not exceed 14 characters")
         String cpf,
 
-        @NotBlank(message = "Full is required!")
+        @NotBlank(message = "Full name is required!")
         @Size(max = 160, message = "Full name must not exceed 160 characters")
         String fullName,
 

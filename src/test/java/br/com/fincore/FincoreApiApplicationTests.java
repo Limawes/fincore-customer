@@ -13,15 +13,17 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 class FincoreApiApplicationTests {
 
 	@Container
-	static final PostgreSQLContainer<?> POSTGRES =
-			new PostgreSQLContainer<>("postgres:16-alpine");
+	static final PostgreSQLContainer<?> DATABASE = new PostgreSQLContainer<>("postgres:16-alpine")
+			.withDatabaseName("fincore")
+			.withUsername("fincore")
+			.withPassword("fincore");
 
 	@DynamicPropertySource
 	static void databaseProperties(DynamicPropertyRegistry registry) {
-		registry.add("DB_URL", POSTGRES::getJdbcUrl);
-		registry.add("DB_USERNAME", POSTGRES::getUsername);
-		registry.add("DB_PASSWORD", POSTGRES::getPassword);
-		registry.add("customer.cpf.pepper", () -> "test-customer-cpf-pepper-for-tests");
+		registry.add("DB_URL", DATABASE::getJdbcUrl);
+		registry.add("DB_USERNAME", DATABASE::getUsername);
+		registry.add("DB_PASSWORD", DATABASE::getPassword);
+		registry.add("CUSTOMER_CPF_PEPPER", () -> "integration-test-cpf-pepper-32-bytes");
 	}
 
 	@Test

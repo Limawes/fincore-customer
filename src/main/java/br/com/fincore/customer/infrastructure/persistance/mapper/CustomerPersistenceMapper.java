@@ -22,6 +22,18 @@ public class CustomerPersistenceMapper {
         );
     }
 
+    public static CustomerJpaEntity updateEntity(Customer customer, CustomerJpaEntity entity) {
+        entity.setCpfHash(customer.getCpfHash());
+        entity.setCpfHashScheme(customer.getCpfHashScheme());
+        entity.setCpfLast4(customer.getCpfLast4());
+        entity.setFullName(customer.getFullName());
+        entity.setEmail(customer.getEmail());
+        entity.setStatus(customer.getStatus().name());
+        entity.setCreatedAt(customer.getCreatedAt());
+        entity.setUpdatedAt(customer.getUpdatedAt());
+        return entity;
+    }
+
 
     public static Customer toDomain(CustomerJpaEntity entity) {
         return new Customer(

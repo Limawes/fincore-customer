@@ -2,6 +2,7 @@ package br.com.fincore.customer.configuration;
 
 import br.com.fincore.customer.application.usecase.CreateCustomerUseCase;
 import br.com.fincore.customer.application.usecase.FindCustomerUseCase;
+import br.com.fincore.customer.application.usecase.BlockCustomerUseCase;
 import br.com.fincore.customer.application.usecase.UpdateCustomerUseCase;
 import br.com.fincore.customer.domain.port.CustomerRepositoryPort;
 import org.springframework.beans.factory.annotation.Value;
@@ -26,5 +27,10 @@ public class UseCaseConfig {
     @Bean
     public UpdateCustomerUseCase updateCustomerUseCase(CustomerRepositoryPort repositoryPort) {
         return new UpdateCustomerUseCase(repositoryPort);
+    }
+
+    @Bean
+    public BlockCustomerUseCase blockCustomerUseCase(CustomerRepositoryPort repositoryPort) {
+        return new BlockCustomerUseCase(repositoryPort);
     }
 }
