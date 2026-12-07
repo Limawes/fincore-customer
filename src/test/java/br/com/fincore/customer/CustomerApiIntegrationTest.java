@@ -119,6 +119,12 @@ class CustomerApiIntegrationTest {
     }
 
     @Test
+    void normalizesWhitespaceAroundCpfBeforeValidationAndUniquenessCheck() throws Exception {
+        assertEquals(201, create(" 529.982.247-25 ", "Whitespace CPF", "whitespace@example.com").statusCode());
+        assertEquals(409, create("52998224725", "Duplicate CPF", "duplicate-cpf@example.com").statusCode());
+    }
+
+    @Test
     void databaseUniquenessRejectsConcurrentDuplicateCpfRequests() throws Exception {
         assertConcurrentConflict(VALID_CPF, "one@example.com", "52998224725", "two@example.com");
     }

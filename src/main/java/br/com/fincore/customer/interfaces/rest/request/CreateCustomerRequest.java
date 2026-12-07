@@ -22,6 +22,7 @@ public record CreateCustomerRequest(
         String email) {
 
     public CreateCustomerRequest {
+        cpf = cpf == null ? null : cpf.trim();
         fullName = fullName == null ? null : fullName.trim();
         email = email == null ? null : email.trim().toLowerCase(Locale.ROOT);
     }
